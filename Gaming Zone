@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming Store</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f7fa;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #222;
+      color: #fff;
+      padding: 20px 0;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .store-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px;
+      gap: 20px;
+    }
+
+    .product {
+      width: 220px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: scale(1.03);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .product h3 {
+      margin: 10px 0 5px;
+    }
+
+    .product p {
+      color: #444;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #333;
+    }
+
+    .order-form {
+      background: #fff;
+      display: inline-block;
+      padding: 20px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      margin: 5px;
+      text-align: center;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #bill {
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>🎮 GAMING ZONE</header>
+
+  <div class="store-container">
+    <div class="product">
+      <img src="https://wallpapers.com/images/featured/1080p-gta-5-f500vqmcsqkt7hzh.jpg" alt="GTA V" />
+      <h3>GTA V</h3>
+      <p>Price: ₹1500</p>
+    </div>
+
+    <div class="product">
+      <img src="https://cdn.dlcompare.com/others_jpg/upload/news/image/en-forza-horizon-5-is-coming-to-f50d5a28-image-f50d5a0e.jpg.webp" alt="Forza Horizon 5" />
+      <h3>Forza Horizon 5</h3>
+      <p>Price: ₹2000</p>
+    </div>
+
+    <div class="product">
+      <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ad972a3c43ea2b8b37605504c7a3bcb395fc69b7/capsule_616x353.jpg?t=1762282590" alt="Call of Duty" />
+      <h3>Call of Duty</h3>
+      <p>Price: ₹2500</p>
+    </div>
+
+    <div class="product">
+      <img src="https://cdn1.epicgames.com/spt-assets/53ec4985296b4facbe3a8d8d019afba9/pubg-battlegrounds-16v1j.jpg" alt="PUBG PC" />
+      <h3>PUBG PC</h3>
+      <p>Price: ₹1200</p>
+    </div>
+  </div>
+
+  <h2>Place Your Order</h2>
+  <div class="order-form">
+    <label>GTA V (Qty):</label>
+    <input type="number" id="gta" value="0" min="0"><br>
+
+    <label>Forza Horizon 5 (Qty):</label>
+    <input type="number" id="forza" value="0" min="0"><br>
+
+    <label>Call of Duty (Qty):</label>
+    <input type="number" id="cod" value="0" min="0"><br>
+
+    <label>PUBG PC (Qty):</label>
+    <input type="number" id="pubg" value="0" min="0"><br>
+
+    <button onclick="calculateBill()">Calculate Total</button>
+
+    <div id="bill"></div>
+  </div>
+
+  <script>
+    function calculateBill() {
+      const prices = {
+        gta: 1500,
+        forza: 2000,
+        cod: 2500,
+        pubg: 1200
+      };
+
+      let gtaQty = parseInt(document.getElementById('gta').value) || 0;
+      let forzaQty = parseInt(document.getElementById('forza').value) || 0;
+      let codQty = parseInt(document.getElementById('cod').value) || 0;
+      let pubgQty = parseInt(document.getElementById('pubg').value) || 0;
+
+      let total =
+        (gtaQty * prices.gta) +
+        (forzaQty * prices.forza) +
+        (codQty * prices.cod) +
+        (pubgQty * prices.pubg);
+
+      document.getElementById('bill').innerHTML =
+        total > 0
+          ? `🎮 Purchase Successful! <br> Total Price: ₹${total}`
+          : "Please select at least one game!";
+    }
+  </script>
+</body>
+</html>
